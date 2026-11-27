@@ -1,0 +1,86 @@
+#include <stdio.h>
+
+#define MAX 50
+
+int main() {
+    // Parallel arrays to store up to 50 crop records
+    char cropName[MAX][30];
+    char fieldName[MAX][30];
+    float area[MAX];
+
+    int count = 0;   // Number of crops currently stored
+    int choice = 0;  // Menu selection
+    int sno, i;
+
+    // Repeat menu until user chooses 4 (Exit)
+    while (choice != 4) {
+        printf("\n--- Farm Crop Record Book ---\n");
+        printf("1. Add Crop\n");
+        printf("2. View All Crops\n");
+        printf("3. Search Crop by S.No.\n");
+        printf("4. Exit\n");
+        printf("Enter choice: ");
+        scanf("%d", &choice);
+
+        switch (choice) {
+            case 1: // Functionality 1: Add crop
+                if (count >= MAX) {
+                    printf("Storage full! Cannot add more than %d crops.\n", MAX);
+                } else {
+                    printf("Enter crop name: ");
+                    scanf(" %29s", cropName[count]);
+
+                    printf("Enter field name: ");
+                    scanf(" %29s", fieldName[count]);
+
+                    printf("Enter area (in acres): ");
+                    scanf("%f", &area[count]);
+
+                    printf("Crop added successfully with S.No. %d.\n", count + 1);
+                    count++;
+                }
+                break;
+
+            case 2: // Functionality 2: View all crops
+                if (count == 0) {
+                    printf("No crop records available.\n");
+                } else {
+                    printf("\n%-6s %-15s %-15s %-10s\n", "S.No.", "Crop Name", "Field Name", "Area");
+                    printf("------------------------------------------------\n");
+                    for (i = 0; i < count; i++) {
+                        printf("%-6d %-15s %-15s %-10.2f\n", i + 1, cropName[i], fieldName[i], area[i]);
+                    }
+                }
+                break;
+
+            case 3: // Functionality 3: Search crop by S.No.
+                if (count == 0) {
+                    printf("No crop records to search.\n");
+                } else {
+                    printf("Enter S.No. to search: ");
+                    scanf("%d", &sno);
+
+                    if (sno < 1 || sno > count) {
+                        printf("Record with S.No. %d does not exist.\n", sno);
+                    } else {
+                        i = sno - 1; // Convert 1-based S.No. to 0-based array index
+                        printf("\nRecord Found:\n");
+                        printf("S.No.      : %d\n", sno);
+                        printf("Crop Name  : %s\n", cropName[i]);
+                        printf("Field Name : %s\n", fieldName[i]);
+                        printf("Area       : %.2f\n", area[i]);
+                    }
+                }
+                break;
+
+            case 4: // Exit
+                printf("Exiting program. Goodbye!\n");
+                break;
+
+            default: // Invalid menu choice
+                printf("Invalid choice! Please enter a number from 1 to 4.\n");
+        }
+    }
+
+    return 0;
+}
